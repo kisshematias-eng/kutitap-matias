@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kutitap.org/sitemap.xml
