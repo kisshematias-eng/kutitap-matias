@@ -1,0 +1,26 @@
+# Saved form submissions contain personal data: never commit them
+storage/*.csv
+
+# Local environment and editor files
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Credentials and private keys: never commit
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets.*
+*.secret
+.npmrc
+.netrc
+
+# Logs
+*.log
