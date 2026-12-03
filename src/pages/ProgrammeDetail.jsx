@@ -68,9 +68,16 @@ export default function ProgrammeDetail() {
             <Reveal>
               <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-deep">About the programme</h2>
               {programme.description ? (
-                <p className="mt-6 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.15] tracking-tight">
-                  {programme.description}
-                </p>
+                <>
+                  <p className="mt-6 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.15] tracking-tight">
+                    {programme.description}
+                  </p>
+                  {programme.details?.map((paragraph, i) => (
+                    <p key={i} className={`${i === 0 ? 'mt-8' : 'mt-4'} text-lg leading-relaxed text-muted`}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </>
               ) : (
                 <div className="mt-6 space-y-4">
                   <p className="font-display text-3xl leading-snug">
@@ -98,6 +105,28 @@ export default function ProgrammeDetail() {
                 Ask about this programme
               </Button>
             </Reveal>
+
+            {programme.online?.length > 0 && (
+              <Reveal delay={225} className="mt-14">
+                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-deep">
+                  Find {programme.name} online
+                </h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {programme.online.map((o) => (
+                    <li key={o.href}>
+                      <a
+                        href={o.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex border border-ink/25 px-4 py-2 text-sm font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-cream"
+                      >
+                        {o.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
 
             {related.length > 0 && (
               <Reveal delay={250} className="mt-14">
