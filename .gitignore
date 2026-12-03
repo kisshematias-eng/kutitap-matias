@@ -12,3 +12,21 @@ dist-ssr
 !.vscode/launch.json
 !.vscode/tasks.json
 npm-debug.log*
+
+# Credentials and private keys: never commit
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets.*
+*.secret
+.npmrc
+.netrc
+
+# Logs
+*.log
