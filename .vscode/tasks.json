@@ -1,0 +1,70 @@
+{
+  // Tasks used by launch.json (F5). See https://go.microsoft.com/fwlink/?LinkId=733558
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Vite: dev server",
+      "type": "shell",
+      // Runs `npm run dev` (Vite) on a fixed port so the browser always opens the right URL.
+      // --strictPort makes Vite stop with a clear error instead of silently moving to 5174
+      // if port 5173 is already in use (for example, a dev server left running elsewhere).
+      "command": "npm",
+      "args": ["run", "dev", "--", "--port", "5173", "--strictPort"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        // Use cmd.exe so npm runs even when PowerShell's script execution policy blocks npm.ps1.
+        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      // Background problem matcher. VS Code only accepts a matcher whose pattern names a
+      // "file" and a "message" group; without them the whole matcher (including "background")
+      // is discarded and F5 shows "has not exited and doesn't have a 'problemMatcher' defined".
+      "problemMatcher": {
+        "owner": "vite",
+        "source": "vite",
+        "fileLocation": "absolute",
+        "severity": "error",
+        // Vite compile errors, e.g.
+        // "[plugin:vite:react-babel] C:/xampp/kutitap/src/App.jsx: Unexpected token (12:4)"
+        "pattern": {
+          "regexp": "^.*\\[(?:plugin:)?vite[^\\]]*\\]\\s+(?:Internal server error:\\s+)?([A-Za-z]:[\\\\/][^:]+|/[^:]+):\\s+(.+?)\\s+\\((\\d+):(\\d+)\\)\\s*$",
+          "file": 1,
+          "message": 2,
+          "line": 3,
+          "column": 4
+        },
+        "background": {
+          // npm echoes "> vite --port 5173 ..." as soon as the task starts.
+          "beginsPattern": "^\\s*>\\s*vite\\b",
+          // Vite prints "VITE v6.x.x  ready in 300 ms" when the server is listening.
+          "endsPattern": "ready in\\s+\\d"
+        }
+      }
+    },
+    {
+      "label": "Vite: stop dev server",
+      // Stops whatever is listening on port 5173 (the Vite server started by the task above).
+      // A plain command, rather than a "${input:...}" trick, so ending a debug session never
+      // shows a task error.
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; exit 0"
+      ],
+      "presentation": {
+        "reveal": "never",
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
