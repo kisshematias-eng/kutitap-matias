@@ -58,6 +58,9 @@ require __DIR__ . '/includes/header.php';
                 <h2 class="label-caps text-gold-deep">About the programme</h2>
                 <?php if ($programme['description']): ?>
                     <p class="programme-body__statement"><?= e($programme['description']) ?></p>
+                    <?php foreach ($programme['details'] ?? [] as $i => $paragraph): ?>
+                        <p class="lead <?= $i === 0 ? 'mt-8' : 'mt-4' ?>"><?= e($paragraph) ?></p>
+                    <?php endforeach; ?>
                 <?php else: ?>
                     <div class="mt-6">
                         <p class="programme-body__intro"><?= e($programme['name']) ?> is one of Kutitap Collective’s programmes.</p>
@@ -80,6 +83,17 @@ require __DIR__ . '/includes/header.php';
                     $programme['link'] ? 'outline' : 'dark'
                 ) ?>
             </div>
+
+            <?php if (!empty($programme['online'])): ?>
+                <div <?= reveal(225, 'mt-14') ?>>
+                    <h2 class="label-caps text-gold-deep">Find <?= e($programme['name']) ?> online</h2>
+                    <ul class="social-list">
+                        <?php foreach ($programme['online'] as $online): ?>
+                            <li><a href="<?= e($online['href']) ?>" target="_blank" rel="noopener noreferrer" class="social-list__link"><?= e($online['label']) ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
 
             <?php if ($related): ?>
                 <div <?= reveal(250, 'mt-14') ?>>

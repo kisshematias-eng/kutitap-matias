@@ -1,11 +1,15 @@
 # Kutitap Collective – Apache settings (XAMPP)
 
 # Custom "page not found" page.
-# The path starts from the web root: change it if the site is not in /kutitap-php/.
-ErrorDocument 404 /kutitap-php/404.php
+# The path starts from the web root: change it if the site is not in /kutitap/.
+ErrorDocument 404 /kutitap/404.php
 
 # Don't list folder contents
 Options -Indexes
 
 # Serve text files as UTF-8
 AddDefaultCharset UTF-8
+
+# Never serve hidden files or folders (.git, .gitignore, .env …):
+# the Git repository lives in this folder too.
+RedirectMatch 404 "/\.(?!well-known/)"

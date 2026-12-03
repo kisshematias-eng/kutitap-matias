@@ -10,18 +10,18 @@ responsiveness and features.
 ## Run it
 
 1. Start **Apache** in the XAMPP Control Panel.
-2. Open <http://localhost/kutitap-php/>.
+2. Open <http://localhost/kutitap/>.
 
 PHP 8.1 or newer is required (XAMPP ships PHP 8.2).
 
 ## Structure
 
 ```
-kutitap-php/
+kutitap/
 ├─ index.php  about.php  services.php  programmes.php  programme.php
 ├─ updates.php  contact.php  privacy.php  404.php
 ├─ newsletter.php            # handles the newsletter form (no page of its own)
-├─ .htaccess                 # 404 page, no folder listings
+├─ .htaccess                 # 404 page, no folder listings, hides .git and other dot-files
 ├─ includes/                 # blocked from the web (includes/.htaccess)
 │  ├─ config.php             # settings: email, mail on/off, timezone; loads everything
 │  ├─ header.php             # shared <head>, header, navigation, mobile menu
@@ -89,5 +89,5 @@ Edit the files in `includes/data/`:
 ## If the folder is moved
 
 Links are relative, so the site works in any folder. Only the `ErrorDocument`
-line in `.htaccess` names the folder (`/kutitap-php/404.php`): update it after
+line in `.htaccess` names the folder (`/kutitap/404.php`): update it after
 a move, or to `/404.php` when the site sits at the domain root.
