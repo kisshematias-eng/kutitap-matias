@@ -1,17 +1,12 @@
-node_modules
-dist
-dist-ssr
-*.local
+# Saved form submissions contain personal data: never commit them
+storage/*.csv
+
+# Local environment and editor files
 .env
 .env.*
-!.env.example
+.vscode/
 .DS_Store
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-!.vscode/launch.json
-!.vscode/tasks.json
-npm-debug.log*
+Thumbs.db
 
 # Credentials and private keys: never commit
 *.pem
@@ -22,7 +17,6 @@ npm-debug.log*
 id_rsa*
 id_ed25519*
 credentials*.json
-service-account*.json
 secrets.*
 *.secret
 .npmrc
