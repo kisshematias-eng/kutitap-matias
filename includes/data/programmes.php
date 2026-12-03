@@ -31,10 +31,24 @@ function programmes(): array
             'link'        => null,
             'relatedServices' => ['events'],
         ],
-        ['slug' => 'alliance-de-gtk',           'name' => 'Alliance de GTK',           'focus' => null, 'description' => null, 'link' => null, 'relatedServices' => []],
+        [
+            'slug'        => 'alliance-de-gtk',
+            'name'        => 'Alliance de GTK',
+            'focus'       => null,
+            'description' => null,
+            'link'        => ['label' => 'Visit House of GTK', 'href' => 'https://izarconnect.com/houseofgtk/#mw9DiG4JA3mc_mw9DiG4JA3mc'],
+            'relatedServices' => [],
+        ],
         ['slug' => 'homing-heroes-mission',     'name' => 'Homing Heroes Mission',     'focus' => null, 'description' => null, 'link' => null, 'relatedServices' => []],
         ['slug' => 'elite-media-mentors-guild', 'name' => 'Elite Media Mentors Guild', 'focus' => null, 'description' => null, 'link' => null, 'relatedServices' => []],
-        ['slug' => 'mother-tony-initiative',    'name' => 'Mother Tony Initiative',    'focus' => null, 'description' => null, 'link' => null, 'relatedServices' => []],
+        [
+            'slug'        => 'mother-tony-initiative',
+            'name'        => 'Mother Tony Initiative',
+            'focus'       => null,
+            'description' => null,
+            'link'        => ['label' => 'Visit the Mother Tony Initiative page', 'href' => 'https://izarconnect.com/kutitap/mothertony/'],
+            'relatedServices' => [],
+        ],
     ];
 }
 
