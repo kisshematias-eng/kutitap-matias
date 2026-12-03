@@ -29,6 +29,7 @@ export const programmes = [
     name: 'Alliance de GTK',
     focus: null,
     description: null,
+    link: { label: 'Visit House of GTK', href: 'https://izarconnect.com/houseofgtk/#mw9DiG4JA3mc_mw9DiG4JA3mc' },
     relatedServices: [],
   },
   {
@@ -50,6 +51,7 @@ export const programmes = [
     name: 'Mother Tony Initiative',
     focus: null,
     description: null,
+    link: { label: 'Visit the Mother Tony Initiative page', href: 'https://izarconnect.com/kutitap/mothertony/' },
     relatedServices: [],
   },
 ]
